@@ -1,14 +1,14 @@
 # dsh-subagent-opencode
 
-使用已有 OpenCode CLI 的 DeepSeek Harness 子代理插件。目标 Harness 接口和依赖版本为 **0.2.2-rc.3**。
+使用已有 OpenCode CLI 的 DeepSeek Harness 子代理插件。目标 Harness 接口和依赖版本为 **0.2.2-rc.5**。
 
 沿用官方 `@deepseek-ai/dsh-subagent-codex@0.2.2-rc.3` 的 Provider、一次性运行、共享进程管理和 Bundle 结构，产品协议替换为 OpenCode ACP。
 
 ## 安装和升级
 
-在 DeepSeek Harness 插件管理中安装 **`dsh-subagent-opencode-0.1.2.tgz`**，确认已安装版本为 **0.1.2**，然后按 Harness 提示重载或重启。
+在 DeepSeek Harness 插件管理中安装 **`dsh-subagent-opencode-0.1.3.tgz`**，确认已安装版本为 **0.1.3**，然后按 Harness 提示重载或重启。
 
-仅生成或下载 tgz 不会更新已安装插件。安装新包后，新的失败诊断应包含 `plugin: 0.1.2`；如果仍只显示 `product: OpenCode; stage: prompt; category: product-error`，请检查是否仍加载旧包。本交付不会自动安装或启动 OpenCode。
+仅生成或下载 tgz 不会更新已安装插件。安装新包后，新的失败诊断应包含 `plugin: 0.1.3`；如果仍只显示 `product: OpenCode; stage: prompt; category: product-error`，请检查是否仍加载旧包。本交付不会自动安装或启动 OpenCode。
 
 Bundle 注册 Provider `opencode` 和全局工具 `subagent_opencode`，委派工具使用官方 `@deepseek-ai/dsh-tool-subagent`。无自动安装脚本，不捆绑、下载或安装 OpenCode，不查询 CLI 版本。
 
@@ -83,6 +83,12 @@ OpenCode 会话先创建再删除，不等同于 Codex 的 `ephemeral: true`。�
 
 此前本机已安装的 0.1.0 将多数 ACP 错误压成 `prompt / product-error`，丢失具体诊断。已有两次运行记录未保留原生错误，会话也已清理，因此此修订**不能确认原始 prompt 故障的根因或声称已经修复该运行故障**。升级后新的失败报告会包含更具体的诊断证据。
 
+## 0.1.3 兼容性更新
+
+- 依赖固定从 Harness `0.2.2-rc.3` 提升到 `0.2.2-rc.5`（peers 与 `dsh-brand` / `dsh-sdk-protocol` / `dsh-tool-subagent`）。
+- 共享 Provider / Run / Wire 接缝已对照官方 `@deepseek-ai/dsh-subagent-codex@0.2.2-rc.5` 核对，rc.3 → rc.5 之间无影响本插件的接口变更。
+- 在 Desktop profile（Harness 0.2.2-rc.5）中验证了安装与插件加载；真实 OpenCode 委派任务未运行测试。
+
 ## 构建和打包
 
 ```powershell
@@ -92,7 +98,7 @@ npm pack --ignore-scripts --offline
 
 包中包含 `lib/`、源码、类型声明、配置、图标和中英文元数据。构建需要支持 `node:module.stripTypeScriptTypes` 的 Node.js。
 
-**按用户要求，未运行测试、类型检查、插件加载、CLI 握手或模型请求；仅做源码修改、转译和打包。未自动安装，运行兼容性未经执行验证。**
+**0.1.3 兼容性更新已在运行中的 Desktop profile 验证安装与插件加载；未运行测试、类型检查、CLI 握手或模型请求，真实委派任务的运行兼容性未经执行验证。**
 
 ## 来源
 

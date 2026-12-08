@@ -11,7 +11,7 @@ import { JsonRpcLineTransport, JsonRpcResponseError } from '@deepseek-ai/dsh-sdk
 type JsonObject = Record<string, unknown>
 
 /** Included in diagnostics so a stale installed bundle is immediately visible. */
-export const PLUGIN_VERSION = '0.1.2'
+export const PLUGIN_VERSION = '0.1.3'
 
 export interface OpenCodeWireFailureFacts {
   readonly stage: 'initialize' | 'session-new' | 'session-config' | 'prompt' | 'turn'
